@@ -1,7 +1,7 @@
 # path to oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
-# zsh theme (overriden by starship anyway)
+# zsh theme
 ZSH_THEME="gallois"
 
 # automatically update without asking
@@ -15,11 +15,20 @@ plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 
 source $ZSH/oh-my-zsh.sh
 
-#aliases
-alias sort-launchpad="defaults write com.apple.dock ResetLaunchPad -bool true; killall Dock"
-alias py="python3"
+# aliases
 alias sizes="du -sh ./* | sort -h"
 alias airport="/System/Library/PrivateFrameworks/Apple80211.framework/Versions/A/Resources/airport"
+alias drink="time (mas update && brew update && brew upgrade -y && brew autoremove && brew cleanup --prune=all)"
+alias port="sudo lsof -i -P | grep LISTEN | grep"
+alias docker-cleanup="time (docker system df && docker system prune -a)"
+alias podman-cleanup="time (podman builder prune -a -f && podman system prune -a -f)"
+alias rcp="rsync -chavzP"
 
-# starship
-eval "$(starship init zsh)"
+# NVM
+export NVM_DIR="$HOME/.nvm"
+  [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
+  [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+
+# set default editor to Nano
+export VISUAL="nano"
+export EDITOR="nano"
